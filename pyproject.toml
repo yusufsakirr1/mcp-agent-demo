@@ -1,0 +1,19 @@
+[project]
+name = "mcp-agent-demo"
+version = "0.1.0"
+description = "Demo: a custom MCP server for a shop support desk and an AI agent that uses it over stdio."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+# Dependencies are listed in requirements.txt; this project is run from the
+# repository root and is not built as a package.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+# Leaked event loops, sockets or subprocess pipes fail the run instead of passing silently.
+filterwarnings = [
+    "error::ResourceWarning",
+    "error::pytest.PytestUnraisableExceptionWarning",
+]
